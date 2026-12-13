@@ -1,0 +1,534 @@
+[
+ {
+  "url": "https://quotes.toscrape.com/",
+  "kind": "static",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.58,
+   "chars": 3001,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 6.73,
+   "chars": 3001,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.44,
+   "chars": 4152,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 4152,
+   "error": null
+  }
+ },
+ {
+  "url": "https://books.toscrape.com/",
+  "kind": "static",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.52,
+   "chars": 10489,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 6.49,
+   "chars": 10489,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.63,
+   "chars": 8226,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 8226,
+   "error": null
+  }
+ },
+ {
+  "url": "https://www.scrapethissite.com/pages/simple/",
+  "kind": "static",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.88,
+   "chars": 23321,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 7.21,
+   "chars": 23321,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.89,
+   "chars": 22119,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 22119,
+   "error": null
+  }
+ },
+ {
+  "url": "https://httpbin.org/html",
+  "kind": "static",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.43,
+   "chars": 3623,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 5.9,
+   "chars": 3623,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.4,
+   "chars": 3597,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 3597,
+   "error": null
+  }
+ },
+ {
+  "url": "https://www.python.org/",
+  "kind": "static",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.19,
+   "chars": 11786,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 6.97,
+   "chars": 11980,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.22,
+   "chars": 1995,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 1995,
+   "error": null
+  }
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Web_scraping",
+  "kind": "static",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.71,
+   "chars": 64404,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 6.11,
+   "chars": 65493,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.23,
+   "chars": 58953,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 58953,
+   "error": null
+  }
+ },
+ {
+  "url": "https://docs.python.org/3/library/asyncio.html",
+  "kind": "docs",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.15,
+   "chars": 6706,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 6.29,
+   "chars": 8209,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.24,
+   "chars": 5440,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 5440,
+   "error": null
+  }
+ },
+ {
+  "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+  "kind": "docs",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.21,
+   "chars": 38280,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 7.05,
+   "chars": 38280,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.17,
+   "chars": 12249,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 12249,
+   "error": null
+  }
+ },
+ {
+  "url": "https://scrapling.readthedocs.io/en/latest/",
+  "kind": "docs",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.52,
+   "chars": 24183,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 7.17,
+   "chars": 29472,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.24,
+   "chars": 16294,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 16294,
+   "error": null
+  }
+ },
+ {
+  "url": "https://docs.firecrawl.dev/introduction",
+  "kind": "docs",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.45,
+   "chars": 20107,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 6.75,
+   "chars": 21724,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.27,
+   "chars": 11132,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 11132,
+   "error": null
+  }
+ },
+ {
+  "url": "https://news.ycombinator.com/",
+  "kind": "static",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.69,
+   "chars": 9486,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 6.56,
+   "chars": 9486,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.63,
+   "chars": 13390,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 13390,
+   "error": null
+  }
+ },
+ {
+  "url": "https://github.com/D4Vinci/Scrapling",
+  "kind": "static",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.84,
+   "chars": 49702,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 10.17,
+   "chars": 60160,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.37,
+   "chars": 46386,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 46386,
+   "error": null
+  }
+ },
+ {
+  "url": "https://quotes.toscrape.com/js/",
+  "kind": "js",
+  "scrapling-http": {
+   "ok": false,
+   "s": 0.42,
+   "chars": 190,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 6.26,
+   "chars": 1621,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 2.4,
+   "chars": 1429,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 1429,
+   "error": null
+  }
+ },
+ {
+  "url": "https://www.scrapingcourse.com/javascript-rendering",
+  "kind": "js",
+  "scrapling-http": {
+   "ok": false,
+   "s": 0.87,
+   "chars": 310,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 8.14,
+   "chars": 2745,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 3.14,
+   "chars": 2623,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 2623,
+   "error": null
+  }
+ },
+ {
+  "url": "https://react.dev/",
+  "kind": "js",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.27,
+   "chars": 13109,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 6.18,
+   "chars": 13109,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.23,
+   "chars": 5612,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 5612,
+   "error": null
+  }
+ },
+ {
+  "url": "https://vuejs.org/",
+  "kind": "js",
+  "scrapling-http": {
+   "ok": true,
+   "s": 0.38,
+   "chars": 5034,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 6.6,
+   "chars": 9327,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 0.18,
+   "chars": 2827,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 2827,
+   "error": null
+  }
+ },
+ {
+  "url": "https://www.scrapingcourse.com/cloudflare-challenge",
+  "kind": "cloudflare",
+  "scrapling-http": {
+   "ok": false,
+   "s": 0.15,
+   "chars": 0,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 73.36,
+   "chars": 271,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 14.93,
+   "chars": 133,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 133,
+   "error": null
+  }
+ },
+ {
+  "url": "https://nopecha.com/demo/cloudflare",
+  "kind": "cloudflare",
+  "scrapling-http": {
+   "ok": false,
+   "s": 0.17,
+   "chars": 0,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 66.14,
+   "chars": 26425,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 7.5,
+   "chars": 1525,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 1525,
+   "error": null
+  }
+ },
+ {
+  "url": "https://www.scrapingcourse.com/antibot-challenge",
+  "kind": "antibot",
+  "scrapling-http": {
+   "ok": false,
+   "s": 0.22,
+   "chars": 0,
+   "error": null
+  },
+  "scrapling-stealth": {
+   "ok": true,
+   "s": 5.94,
+   "chars": 259,
+   "error": null
+  },
+  "scrapefire": {
+   "ok": true,
+   "s": 6.52,
+   "chars": 127,
+   "error": null
+  },
+  "scrapefire-cached": {
+   "ok": true,
+   "s": 0.0,
+   "chars": 127,
+   "error": null
+  }
+ }
+]

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scrapefire: Firecrawl's API on your own machine, powered by Scrapling</title>
+<meta name="description" content="scrapefire answers Firecrawl's REST API locally with Scrapling underneath: auto-escalating fetchers, Cloudflare solving, local-LLM extraction, cache, change tracking, CLI and MCP. No key, no Docker. Free and open source (MIT).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://gitguy268.github.io/scrapefire/">
+<meta property="og:title" content="scrapefire: Firecrawl's API on your own machine">
+<meta property="og:description" content="Point any Firecrawl SDK at localhost. Scrapling does the fetching, your own LLM does the extraction.">
+<meta property="og:url" content="https://gitguy268.github.io/scrapefire/">
+<style>
+:root {
+  --bg: #f7f7fa; --panel: #ffffff; --ink: #1d1f29; --muted: #5d6175; --line: #e2e3ea;
+  --accent: #c2410c; --accent-ink: #ffffff; --term: #1e1e2e; --term-ink: #cdd6f4;
+  --shadow: 0 1px 2px rgba(20,20,40,.06), 0 8px 24px rgba(20,20,40,.06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14151c; --panel: #1c1e28; --ink: #e8e9f1; --muted: #a2a5b8; --line: #2b2d3b;
+    --accent: #fb923c; --accent-ink: #2a1205; --term: #11111b;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14151c; --panel: #1c1e28; --ink: #e8e9f1; --muted: #a2a5b8; --line: #2b2d3b;
+  --accent: #fb923c; --accent-ink: #2a1205; --term: #11111b;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: inherit; text-underline-offset: 3px; }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: .92em; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+.brand { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 19px; text-decoration: none; }
+.brand img { width: 28px; height: 28px; }
+nav { display: flex; gap: 16px; align-items: center; font-size: 15px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+.toggle { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 14px; cursor: pointer; }
+.hero { padding: 36px 0 28px; }
+.hero h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.02em; }
+.hero p { font-size: 19px; color: var(--muted); margin: 0 0 22px; max-width: 38em; }
+.install { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; max-width: 34em; box-shadow: var(--shadow); }
+.install code { flex: 1; overflow-x: auto; white-space: nowrap; }
+.copy { border: 0; background: var(--accent); color: var(--accent-ink); border-radius: 8px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; }
+.copy:focus-visible, .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.demo { margin: 34px 0 10px; background: var(--term); border-radius: 16px; padding: 10px; box-shadow: var(--shadow); }
+.demo img { display: block; width: 100%; height: auto; border-radius: 10px; }
+section { padding: 40px 0; border-top: 1px solid var(--line); }
+section h2 { font-size: 27px; margin: 0 0 18px; letter-spacing: -0.01em; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+pre { background: var(--term); color: var(--term-ink); border-radius: 12px; padding: 16px 18px; overflow-x: auto; line-height: 1.55; margin: 0; }
+pre .c { color: #7f849c; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+td { border-top: 1px solid var(--line); padding: 8px 10px 8px 0; vertical-align: top; }
+td:first-child { white-space: nowrap; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  nav a.hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="favicon.svg" alt="">scrapefire</a>
+    <nav>
+      <a class="hide-sm" href="#use">Use</a>
+      <a class="hide-sm" href="#bench">Benchmark</a>
+      <a href="https://github.com/Gitguy268/scrapefire">GitHub</a>
+      <button class="toggle" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <h1>Firecrawl's API on your own machine.</h1>
+      <p>scrapefire answers Firecrawl's REST API with Scrapling underneath. Point any Firecrawl SDK or integration at localhost. No key, no Docker, no Redis.</p>
+      <div class="install">
+        <code id="cmd">pip install "scrapefire[mcp] @ git+https://github.com/Gitguy268/scrapefire"</code>
+        <button class="copy" type="button" data-copy="cmd">Copy</button>
+      </div>
+    </div>
+    <section id="use">
+      <h2>Use it</h2>
+      <pre><span class="c"># the browser for JavaScript and protected pages</span>
+python -m patchright install chromium
+<span class="c"># a Firecrawl-compatible server on http://127.0.0.1:3002</span>
+scrapefire serve
+<span class="c"># or straight from the terminal</span>
+scrapefire scrape https://quotes.toscrape.com/js/
+scrapefire crawl https://books.toscrape.com/ --limit 20
+scrapefire map https://docs.firecrawl.dev --search scrape</pre>
+      <p>With the Firecrawl Python SDK: <code>Firecrawl(api_key="anything", api_url="http://127.0.0.1:3002")</code>. For AI agents: <code>scrapefire mcp</code>.</p>
+    </section>
+    <section>
+      <h2>What it adds</h2>
+      <div class="grid">
+        <div class="card"><h3>Auto engine</h3><p>Plain HTTP first. A real browser for JavaScript shells. Scrapling's stealth browser for Cloudflare and other bot walls. Each result says which engines it tried.</p></div>
+        <div class="card"><h3>Your own LLM</h3><p>The json and summary formats and /extract call any OpenAI-compatible endpoint. Ollama by default, a cloud key if you want one.</p></div>
+        <div class="card"><h3>Cache and change tracking</h3><p>maxAge and changeTracking with a diff, in one SQLite file. Repeats come back instantly.</p></div>
+        <div class="card"><h3>Adaptive selectors</h3><p>Name a CSS selector once. When the site is redesigned, Scrapling finds the element again by its shape.</p></div>
+        <div class="card"><h3>Clean markdown</h3><p>Main content only. Navigation, cookie banners and hidden text are dropped before anything reaches your LLM.</p></div>
+        <div class="card"><h3>Tested against the real SDK</h3><p>The tests run firecrawl-py against scrapefire: scrape, crawl, batch, map, search and extract.</p></div>
+      </div>
+    </section>
+    <section id="bench">
+      <h2>Benchmark</h2>
+      <p>19 public pages: static, docs, JavaScript-rendered and three bot walls. A success means the real content arrived. Run on 2026-12-13.</p>
+      <table>
+        <tr><td>Scrapling HTTP only</td><td>14/19</td><td>median 0.43 s</td><td>total 8.7 s</td></tr>
+        <tr><td>Scrapling stealth browser for every page</td><td>19/19</td><td>median 6.73 s</td><td>total 256.0 s</td></tr>
+        <tr><td>scrapefire, auto engine</td><td>19/19</td><td>median 0.40 s</td><td>total 39.6 s</td></tr>
+        <tr><td>scrapefire, cached repeat</td><td>19/19</td><td>median 0.00 s</td><td>total 0.0 s</td></tr>
+      </table>
+    </section>
+  </main>
+  <footer>
+    MIT licensed. Made by Lucas Van De Weerd. Not affiliated with Firecrawl or Scrapling.
+    <a href="https://github.com/Gitguy268/scrapefire">Source</a> ·
+    <a href="https://github.com/Gitguy268/scrapefire/blob/main/README.md">Docs</a> ·
+    <a href="llms.txt">llms.txt</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = document.getElementById(b.dataset.copy).textContent;
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      }, function () {});
+    });
+  });
+})();
+</script>
+</body>
+</html>

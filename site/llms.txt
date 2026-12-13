@@ -1,0 +1,20 @@
+# scrapefire
+
+> scrapefire is a local, Firecrawl-compatible scraper built on Scrapling. It answers Firecrawl's REST API (v1 and v2: scrape, batch scrape, crawl, map, search, extract) on http://127.0.0.1:3002, so Firecrawl SDKs work against it with any API key. It escalates on its own from plain HTTP to a browser to Scrapling's stealth browser (Cloudflare), extracts JSON with any OpenAI-compatible LLM (Ollama by default), caches in SQLite and tracks changes. MIT licensed, Python 3.10+.
+
+## Install
+
+- `pip install "scrapefire[mcp] @ git+https://github.com/Gitguy268/scrapefire"`
+- `python -m patchright install chromium`
+
+## Use
+
+- Server: `scrapefire serve`, then `Firecrawl(api_key="x", api_url="http://127.0.0.1:3002")`
+- CLI: `scrapefire scrape URL`, `scrapefire crawl URL --limit N`, `scrapefire map URL`, `scrapefire search QUERY`
+- MCP: `scrapefire mcp` (tools: scrape, map, crawl, search, extract)
+- Extra scrape options: `"engine": "auto|http|browser|stealth"`, `"selectors": {"name": "css"}` (adaptive)
+
+## Docs
+
+- [README](https://github.com/Gitguy268/scrapefire/blob/main/README.md): options per endpoint, settings, benchmark
+- [Changelog](https://github.com/Gitguy268/scrapefire/blob/main/CHANGELOG.md)

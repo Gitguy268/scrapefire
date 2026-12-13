@@ -1,0 +1,39 @@
+scrapefire
+Copyright (c) 2026 Lucas Van De Weerd. Licensed under the MIT License (see LICENSE).
+
+scrapefire is not affiliated with or endorsed by Firecrawl (Sideguide
+Technologies Inc.) or by the Scrapling project. "Firecrawl" is used only to
+say which API scrapefire answers.
+
+The MIT grant covers scrapefire's own code only. It is built on the Python
+packages below, each under its own licence (see pyproject.toml).
+
+- Scrapling, Copyright (c) 2024, Karim shoair. BSD 3-Clause License.
+  https://github.com/D4Vinci/Scrapling
+  Fetching (curl_cffi, Patchright Chromium), Cloudflare solving, adaptive
+  selectors. Scrapling brings in its own dependencies, among them curl_cffi
+  (MIT), lxml (BSD 3-Clause), markdownify (MIT), patchright (Apache 2.0),
+  certifi (MPL 2.0, used unmodified) and tld (MPL 1.1 / GPL 2.0 / LGPL 2.1,
+  used unmodified under MPL 1.1).
+- FastAPI, Copyright (c) Sebastián Ramírez. MIT License.
+  https://github.com/fastapi/fastapi
+- Uvicorn, Copyright (c) Encode OSS Ltd. BSD 3-Clause License.
+  https://github.com/encode/uvicorn
+- HTTPX, Copyright (c) Encode OSS Ltd. BSD 3-Clause License.
+  https://github.com/encode/httpx
+- MCP Python SDK (optional, the `mcp` extra), Copyright (c) Anthropic, PBC.
+  MIT License. https://github.com/modelcontextprotocol/python-sdk
+
+Used by the tests only, not shipped:
+- firecrawl-py, Copyright (c) 2024 Sideguide Technologies Inc. MIT License.
+  https://github.com/firecrawl/firecrawl/tree/main/apps/python-sdk
+  The tests run the real SDK against scrapefire to prove the API matches.
+
+Ideas, no code
+- Firecrawl (AGPL-3.0), https://github.com/firecrawl/firecrawl
+  No Firecrawl engine code is in this repository. scrapefire answers the same
+  REST API: the endpoint paths, request options and response shapes, which I
+  took from the MIT-licensed SDKs and the public API docs. The ideas I took
+  are the scrape/crawl/map/search/extract split, the format list (markdown,
+  html, rawHtml, links, screenshot, json, summary, changeTracking), maxAge
+  caching and the change-tracking statuses.

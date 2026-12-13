@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in scrapefire does not work.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: What happened, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Request and output
+      description: The command or API request (URL, formats, options) and what came back. `metadata.enginesTried` is the most useful part. Remove anything private.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How was it run
+      options:
+        - CLI
+        - API server (curl or my own code)
+        - A Firecrawl SDK or integration pointed at scrapefire
+        - MCP server
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "scrapefire --version, python --version, OS"
